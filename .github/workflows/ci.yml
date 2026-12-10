@@ -17,7 +17,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install deps
-        run: pip install -r requirements.txt
+        # pytest is a test extra in pyproject, not a runtime pin, so it needs naming here.
+        run: pip install -r requirements.txt pytest
       - name: Verify README links
         run: |
           python - <<'EOF'
