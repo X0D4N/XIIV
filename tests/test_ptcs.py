@@ -48,6 +48,15 @@ VENV_PY = os.path.join(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))), ".venv", "bin", "python")
 
 
+def _cli_python() -> str:
+    """Interpreter for the CLI subprocess: the repo's venv when there is one, else this one.
+
+    CI has no .venv, so the hard-coded path made this the one test that could not run there.
+    The point of the test is that the flag is wired into the parser, not which interpreter ran it.
+    """
+    return VENV_PY if os.path.exists(VENV_PY) else sys.executable
+
+
 def _logits_for(plan, L=LENGTH):
     """Build a (L, V) logit matrix from {pos: [(tok, logit), ...]}."""
     base = torch.full((L, V), -1e9)
@@ -298,7 +307,7 @@ def test_determinism():
 def test_cli_ptcs_flag_wired():
     # --help path: no model load, just the parser.
     out = subprocess.run(
-        [VENV_PY, "-m", "xiiv.sample", "generate", "--help"],
+        [_cli_python(), "-m", "xiiv.sample", "generate", "--help"],
         capture_output=True, text=True, cwd=os.path.join(
             os.path.dirname(os.path.abspath(__file__)), ".."),
         timeout=120)
@@ -306,7 +315,7 @@ def test_cli_ptcs_flag_wired():
     assert "--ptcs" in out.stdout
     # Mutual exclusion with the other samplers, before any model load.
     out2 = subprocess.run(
-        [VENV_PY, "-m", "xiiv.sample", "generate", "--length", "8",
+        [_cli_python(), "-m", "xiiv.sample", "generate", "--length", "8",
          "--ptcs", "--cdr"],
         capture_output=True, text=True, cwd=os.path.join(
             os.path.dirname(os.path.abspath(__file__)), ".."),
