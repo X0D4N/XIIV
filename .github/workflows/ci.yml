@@ -11,13 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The pins in requirements.txt decide this: numpy 2.5.3 declares
+      # requires-python >=3.12, so 3.11 cannot resolve the requirements at all.
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - name: Install deps
         run: pip install -r requirements.txt
-      - name: Run tests
-        run: python -m pytest tests/ -x -q
       - name: Verify README links
         run: |
           python - <<'EOF'
@@ -31,3 +31,6 @@ jobs:
               assert p.exists(), f"broken link: {link}"
           print("all local links OK")
           EOF
+      # No -x: a single failure should not hide the rest of the suite.
+      - name: Run tests
+        run: python -m pytest tests/ -q

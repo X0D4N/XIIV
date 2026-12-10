@@ -11,7 +11,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"/>
-  <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+"/>
+  <img src="https://img.shields.io/badge/python-3.12%2B-blue" alt="Python 3.12+"/>
   <img src="https://img.shields.io/badge/pytorch-2.x-ee4c2c" alt="PyTorch 2.x"/>
 </p>
 
@@ -61,7 +61,7 @@ cd XIIV
 pip install -r requirements.txt
 ```
 
-Requires Python 3.10+ and PyTorch 2.x. GPU training dependencies are listed separately in `requirements-gpu.txt` / `requirements-train.txt`.
+Requires Python 3.12+ and PyTorch 2.x (the pinned numpy needs 3.12). GPU training dependencies are listed separately in `requirements-gpu.txt` / `requirements-train.txt`.
 
 ## Quick start
 
