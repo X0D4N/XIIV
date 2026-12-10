@@ -10,7 +10,6 @@ The verifier tests attack the certificate: tampered positions, removed
 phrases, replayed contracts, broken chains. Verification is fail-closed.
 """
 import copy
-import os
 
 import pytest
 import torch
@@ -22,16 +21,14 @@ from xiiv.bricks.verify import verify_certificate
 from xiiv.diffusion import DenoisingState
 from xiiv.tokenizer import XIIVTokenizer
 
-TOKENIZER = os.path.join(os.path.dirname(__file__), "..", "weights_52m",
-                         "tokenizer.json")
 VOCAB = 8192
 MASK_ID = 2
 EOS_ID = 3
 
 
 @pytest.fixture(scope="module")
-def tok():
-    return XIIVTokenizer(TOKENIZER)
+def tok(tokenizer_path):
+    return XIIVTokenizer(tokenizer_path)
 
 
 def clean_ids(tok, text):

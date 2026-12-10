@@ -11,8 +11,6 @@ from xiiv.tokenizer import XIIVTokenizer
 
 WEIGHTS_10M = os.path.join(os.path.dirname(__file__), "..", "weights",
                            "xiiv.safetensors")
-TOKENIZER = os.path.join(os.path.dirname(__file__), "..", "weights_52m",
-                         "tokenizer.json")
 
 FAKE_FACTS = [
     {"text": "Paris is the capital of France. The Eiffel Tower stands in Paris.",
@@ -21,8 +19,8 @@ FAKE_FACTS = [
 
 
 @pytest.fixture(scope="module")
-def tok():
-    return XIIVTokenizer(TOKENIZER)
+def tok(tokenizer_path):
+    return XIIVTokenizer(tokenizer_path)
 
 
 @pytest.fixture(scope="module")

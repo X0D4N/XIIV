@@ -1,18 +1,14 @@
 """Tests for xiiv.contracts.Contract — the unified guarantee path."""
-import os
 
 import pytest
 
 from xiiv.contracts import Contract, ContractError
 from xiiv.tokenizer import XIIVTokenizer
 
-TOKENIZER = os.path.join(os.path.dirname(__file__), "..", "weights_52m",
-                         "tokenizer.json")
-
 
 @pytest.fixture(scope="module")
-def tok():
-    return XIIVTokenizer(TOKENIZER)
+def tok(tokenizer_path):
+    return XIIVTokenizer(tokenizer_path)
 
 
 def test_fluent_builder(tok):

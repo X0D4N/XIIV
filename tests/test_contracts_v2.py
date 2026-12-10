@@ -4,7 +4,6 @@ The guarantee tests use ADVERSARIAL dummy models (not the trained weights)
 on purpose: if the structural guarantees hold when the model is actively
 trying to break them, they hold by construction, not by luck.
 """
-import os
 
 import pytest
 import torch
@@ -13,16 +12,14 @@ from xiiv.contracts import Contract, ContractError
 from xiiv.diffusion import DenoisingState, check_constraints
 from xiiv.tokenizer import XIIVTokenizer
 
-TOKENIZER = os.path.join(os.path.dirname(__file__), "..", "weights_52m",
-                         "tokenizer.json")
 VOCAB = 8192
 MASK_ID = 2
 EOS_ID = 3
 
 
 @pytest.fixture(scope="module")
-def tok():
-    return XIIVTokenizer(TOKENIZER)
+def tok(tokenizer_path):
+    return XIIVTokenizer(tokenizer_path)
 
 
 class RandomModel(torch.nn.Module):
